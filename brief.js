@@ -48,11 +48,11 @@ function react(origin, distance) {
     const y = Math.sin(angle*Math.PI/180)*distance;
     origin.append(item);
     const flight = item.animate([
-      {transform:'translate(-50%,-50%) scale(.1)',opacity:0},
+      {transform:'translate(-50%,-50%) translate('+x*.32+'px,'+y*.32+'px) rotate(0deg) scale(.1)',opacity:0},
       {opacity:1,offset:.12},
       {opacity:1,offset:.64},
       {transform:'translate(-50%,-50%) translate('+x+'px,'+y+'px) rotate('+angle+'deg) scale(1.2)',opacity:0}
-    ], {duration:560+index*32,easing:'cubic-bezier(.15,.55,.25,1)'});
+    ], {duration:560+index*32,easing:'cubic-bezier(.15,.55,.25,1)',fill:'both'});
     flight.onfinish = flight.oncancel = () => item.remove();
   }
 }

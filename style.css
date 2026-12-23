@@ -274,7 +274,7 @@ output {font-size:var(--ui); font-variant-numeric:tabular-nums; white-space:nowr
 }
 .reaction {position:absolute; z-index:4; pointer-events:none; width:clamp(28px,5vw,86px); left:50%; top:50%}
 output {position:relative; background:var(--ink); rotate:5deg}
-output .reaction {width:40px}
+output .reaction {width:40px;aspect-ratio:1;object-fit:contain;opacity:0}
 #brief {background:white}
 .story-grid h2 {font-size:clamp(72px,9vw,170px)}
 .idea {max-width:34em}
@@ -356,7 +356,7 @@ output .reaction {width:40px}
 @property --progress {syntax:'<angle>';inherits:true;initial-value:0deg}
 output {
   rotate:0deg; border-radius:999px; padding:.78em 1.4em;
-  transition:--progress .35s var(--out),color .25s,background-color .25s
+  transition:--progress .35s var(--out),color .18s ease
 }
 output {
   isolation:isolate;
@@ -364,10 +364,10 @@ output {
 }
 output::before {
   content:'';position:absolute;inset:4px;z-index:-1;
-  background:var(--ink);border-radius:inherit;transition:background-color .2s ease;
+  background:var(--ink);border-radius:inherit;transition:background-color .18s ease;
 }
 output.complete::before {background:var(--lemon)}
-output.complete {background:var(--lemon);color:black}
+output.complete {color:black}
 #score canvas {position:absolute; width:120%; height:120%; top:-10%; left:-10%; pointer-events:none}
 .primary {--curve:1.04em;border-radius:var(--curve)}
 .primary .icon {border-radius:calc(var(--curve) - 5px)}
@@ -442,7 +442,7 @@ output.complete {background:var(--lemon);color:black}
 @media(min-width:841px) {
   .handoff h2 {font-size:clamp(54px,7vw,136px)}
   .check-title {gap:8px;flex-wrap:nowrap}
-  .check-title output {padding:.72em 1em}
+  .check-title output {padding:.72em 0;width:4.8em;text-align:center}
 }
 @media(max-width:365px) {.handoff h2{font-size:13.6vw}}
 
