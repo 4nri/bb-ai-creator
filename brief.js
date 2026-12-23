@@ -198,7 +198,7 @@ function celebrateGoal(bonus=false){
   popup.classList.toggle('bonus',bonus);
   popup.setAttribute('aria-label',bonus?'Болельщик на трибуне':'Goal God please Gooooooooal');
   popup.innerHTML=`
-    <video muted playsinline src="media/${bonus?"bonus":"goal"}.mp4" aria-hidden="true"></video>
+    <video muted playsinline src="media/${bonus?"bonus.mp4?v=2":"goal.mp4"}" aria-hidden="true"></video>
     ${bonus?'':'<p aria-hidden="true"></p>'}`;
   const video=popup.querySelector('video');
   const still=reducedMotion.matches;
