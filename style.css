@@ -56,7 +56,7 @@ p,li,label {text-wrap:pretty}
 .masthead {background:var(--lemon); color:#000; position:relative; z-index:5; font-size:var(--ui)}
 .bar {height:var(--bar); display:flex; align-items:center; gap:clamp(20px,2vw,36px); }
 .logo {width:clamp(145px,12.4vw,210px)}
-.role {font-size:clamp(14px,1.08vw,19px); line-height:1.15; padding-left:clamp(20px,2vw,36px); border-left:1px solid}
+.role {white-space:nowrap;font-size:clamp(14px,1.08vw,19px); line-height:1.15; padding-left:clamp(20px,2vw,36px); border-left:1px solid}
 nav {margin-left:auto; display:flex; align-items:center; gap:clamp(26px,3vw,54px)}
 nav a, .end a {position:relative; gap:8px}
 .menu {display:none}
@@ -487,8 +487,8 @@ output.complete {background:var(--lemon);color:black}
 .check-title {position:relative}
 .check-title .cheer {right:0;bottom:calc(100% + 6px)}
 @media(max-width:840px) {
-  .stage .cheer {right:auto;left:2%;bottom:59%;font-size:15px}
-  .stage .cheer.emoji {left:4%;bottom:48%}
+  .stage .cheer {right:auto;left:8%;bottom:61%;font-size:15px}
+  .stage .cheer.emoji {left:10%;bottom:46%}
   .check-title .cheer {font-size:15px}
 }
 .check-title .cheer.in-view {position:fixed;right:5vw;bottom:calc(22px + env(safe-area-inset-bottom))}
@@ -554,7 +554,7 @@ output.complete {background:var(--lemon);color:black}
 .goal-popup.shout p {font-size:9.6cqw;color:var(--lemon)}
 @media(prefers-reduced-motion:reduce){.goal-popup p {font-size:8cqw}}
 @media(max-width:840px){
-  .stage .goal-popup {width:min(46vw,184px);left:max(2%,calc(50% - 46vw));right:auto;bottom:44%}
+  .stage .goal-popup {width:min(46vw,184px);left:max(8%,calc(50% - 45vw));right:auto;bottom:44%}
 }
 
 /* Centre the ball on the lower line, including its transparent canvas margin. */
@@ -569,8 +569,35 @@ output.complete {background:var(--lemon);color:black}
   .hero #score {scale:1.08}
 }
 @media(max-width:740px) and (orientation:portrait){
-  .hero .cover {--title:min(21cqw,13svh);--pt:5svh;max-height:min(940px,154vw)}
-  .hero .stage {top:calc(var(--pt) + var(--title)*1.29);--art:min(114cqw,calc((100cqh - var(--title)*1.29 - 88px)*1.2))}
+  html {background:var(--ink);-webkit-text-size-adjust:100%}
+  :root {--bar:clamp(64px,10svh,84px)}
+  .masthead {padding-top:env(safe-area-inset-top)}
+  .bar {gap:clamp(9px,3.5vw,18px)}
+  .logo {width:clamp(92px,29vw,140px);flex:none}
+  .role {flex:none;font-size:clamp(11px,3.15vw,15px);line-height:1.22;
+    padding-left:clamp(9px,3.5vw,18px);border-color:#ffffff80}
+  .menu {flex:none}
+  .hero .cover {
+    --title:min(23.2cqw,13svh);
+    --pt:clamp(26px,4svh,44px);
+    height:calc(100svh - var(--bar) - env(safe-area-inset-top));max-height:none;min-height:0;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    padding-bottom:max(24px,env(safe-area-inset-bottom));
+  }
+  .hero h1 {flex:none}
+  .hero h1 .heading-mark {width:clamp(30px,.43em,54px);left:24%}
+  .hero .stage {
+    --art:min(119cqw,calc((100cqh - var(--title)*1.35 - 158px)*1.51));
+    position:relative;inset:auto;translate:none;flex:none;align-self:center;
+    margin-top:calc(var(--title)*-.27 - var(--art)*.1);
+    margin-bottom:calc(54px + clamp(30px,5svh,54px) - var(--art)*.24);
+  }
+  .stage .primary {left:60%;top:76%;gap:1.9em;font-size:clamp(16px,4.6vw,21px)}
+  .stage .whistle {left:4%}
+  .stage .flare {right:5%;top:17%}
+  .hero .cover-foot {width:100%;flex:none}
+  .hero .cover-foot p {font-size:clamp(15px,4.5vw,21px);line-height:1.25;max-width:19em}
+  footer {padding-bottom:env(safe-area-inset-bottom)}
 }
 @media(min-width:741px) and (max-aspect-ratio:9/10) {
   .hero .cover {max-height:119vw}
