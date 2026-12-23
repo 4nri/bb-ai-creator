@@ -355,7 +355,8 @@ output .reaction {width:40px;aspect-ratio:1;object-fit:contain;opacity:0}
 }
 @property --progress {syntax:'<angle>';inherits:true;initial-value:0deg}
 output {
-  rotate:0deg; border-radius:999px; padding:.78em 1.4em;
+  rotate:0deg; border-radius:999px; padding:.78em 0;
+  display:grid;place-items:center;width:4.8em;flex:none;
   transition:--progress .35s var(--out),color .18s ease
 }
 output {
@@ -368,6 +369,7 @@ output::before {
 }
 output.complete::before {background:var(--lemon)}
 output.complete {color:black}
+.check-title output b {display:inline-block;width:.65em;text-align:center;font-weight:inherit}
 #score canvas {position:absolute; width:120%; height:120%; top:-10%; left:-10%; pointer-events:none}
 .primary {--curve:1.04em;border-radius:var(--curve)}
 .primary .icon {border-radius:calc(var(--curve) - 5px)}
@@ -442,7 +444,7 @@ output.complete {color:black}
 @media(min-width:841px) {
   .handoff h2 {font-size:clamp(54px,7vw,136px)}
   .check-title {gap:8px;flex-wrap:nowrap}
-  .check-title output {padding:.72em 0;width:4.8em;text-align:center}
+  .check-title output {padding:.72em 0;text-align:center}
 }
 @media(max-width:365px) {.handoff h2{font-size:13.6vw}}
 
@@ -546,6 +548,7 @@ output.complete {color:black}
   overflow:hidden;border-radius:1.1em;background:var(--ink);isolation:isolate;backdrop-filter:none;-webkit-backdrop-filter:none;
   box-shadow:0 6px 22px #0003;
 }
+.stage .goal-popup.bonus {aspect-ratio:304/400;width:min(36vw,10em,40svh)}
 .goal-popup video {display:block;width:100%;height:100%;object-fit:cover;object-position:43% center}
 .goal-popup::after {content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 0 0 1px #fff4}
 .goal-popup p {position:absolute;inset:auto 0 0;padding:0 4% 3%;text-align:center;

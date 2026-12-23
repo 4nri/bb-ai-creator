@@ -4,7 +4,7 @@ const key = 'bb-creator:delivery:v1';
 function updateChecks() {
   const values = checks.map(box => box.checked);
   const ready = values.filter(Boolean).length;
-  count.value = ready + ' из ' + values.length;
+  count.querySelector('b').textContent = ready;
   count.style.setProperty('--progress', (ready/values.length*360)+'deg');
   count.classList.toggle('complete', ready===values.length);
   try { localStorage.setItem(key, JSON.stringify(values)); } catch {}
@@ -95,6 +95,7 @@ function crowdReaction(){
 let timerId, onScreen=false;
 function scheduleReaction(){
   clearTimeout(timerId);
+  if(!onScreen || document.hidden)resetTaps();
   if(goalLayer && (!onScreen || document.hidden))return goalLayer.dismiss();
   if(goalLayer || !onScreen || document.hidden || reducedMotion.matches){
     if(!onScreen || document.hidden) stage.querySelectorAll('.cheer').forEach(item=>item.remove());
@@ -119,15 +120,33 @@ try {
   }
 } catch { /* The poster remains visible. */ }
 const taps=[];
-let goalLayer=null;
+let goalLayer=null, tapTimer;
+function resetTaps(){
+  clearTimeout(tapTimer);
+  taps.length=0;
+}
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape')resetTaps();
+});
 ballControl.addEventListener('click',()=>{
   if(goalLayer)return;
   const now=performance.now();
-  while(taps.length && now-taps[0]>1600)taps.shift();
+  if(taps.length<5){
+    while(taps.length && now-taps[0]>1600)taps.shift();
+  }
   taps.push(now);
-  if(taps.length===5){
-    taps.length=0;
-    celebrateGoal();
+  // Wait for a pause after five taps so the first clip never flashes before the bonus.
+  if(taps.length>=5){
+    clearTimeout(tapTimer);
+    if(taps.length===10){
+      resetTaps();
+      celebrateGoal(true);
+    }else{
+      tapTimer=setTimeout(()=>{
+        resetTaps();
+        celebrateGoal();
+      },500);
+    }
     return;
   }
   crowdReaction();
@@ -170,16 +189,17 @@ horn.addEventListener('click',()=>{
   cheer(horn.parentElement,'Вперёд! 📣');
 });
 // Timings refer to the trimmed 24 fps reaction.
-function celebrateGoal(){
+function celebrateGoal(bonus=false){
   clearTimeout(timerId);
   stage.querySelectorAll('.cheer').forEach(el=>el.remove());
   const popup=document.createElement('div');
   popup.className='cheer goal-popup';
   popup.setAttribute('role','img');
-  popup.setAttribute('aria-label','Goal God please Gooooooooal');
+  popup.classList.toggle('bonus',bonus);
+  popup.setAttribute('aria-label',bonus?'Болельщик на трибуне':'Goal God please Gooooooooal');
   popup.innerHTML=`
-    <video muted playsinline src="media/goal.mp4" aria-hidden="true"></video>
-    <p aria-hidden="true"></p>`;
+    <video muted playsinline src="media/${bonus?"bonus":"goal"}.mp4" aria-hidden="true"></video>
+    ${bonus?'':'<p aria-hidden="true"></p>'}`;
   const video=popup.querySelector('video');
   const still=reducedMotion.matches;
   let timeout;
@@ -206,8 +226,26 @@ function celebrateGoal(){
   document.addEventListener('keydown',escape);
   reducedMotion.addEventListener('change',dismiss);
   timeout=setTimeout(leave,still?4000:14000);
+  if(still){
+    video.currentTime=bonus ? .6 : 9.4;
+    if(!bonus)popup.querySelector('p').textContent='Goal God please Gooooooooal';
+    return;
+  }
+  if(!bonus)attachGoalCaptions(video,popup);
+  popup.animate([{opacity:0,transform:'translateY(12px) scale(.86)'},{opacity:1,transform:'translateY(0) scale(1)'}],
+    {duration:275,easing:'cubic-bezier(.15,.83,.2,1)'});
+  let plays=bonus?3:1;
+  video.onended=()=>{
+    if(--plays===0)return leave();
+    video.currentTime=0;
+    video.play().catch(dismiss);
+  };
+
+  video.play().catch(()=>{dismiss()});
+}
+
+function attachGoalCaptions(video,popup){
   const caption=popup.querySelector('p');
-  if(still){video.currentTime=9.4;caption.textContent='Goal God please Gooooooooal';return}
   const track=video.addTextTrack('captions','Goal','en');
   track.mode='hidden';
   for(const [start,end,text] of [
@@ -226,11 +264,6 @@ function celebrateGoal(){
     caption.textContent=cue?.text || '';
     popup.classList.toggle('shout',cue?.id==='shout');
   };
-  popup.animate([{opacity:0,transform:'translateY(12px) scale(.86)'},{opacity:1,transform:'translateY(0) scale(1)'}],
-    {duration:275,easing:'cubic-bezier(.15,.83,.2,1)'});
-  video.onended=leave;
-
-  video.play().catch(()=>{dismiss()});
 }
 
 // Move only the decorative layers. The link keeps a fixed hit area.
