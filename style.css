@@ -703,3 +703,45 @@ output.complete {background:var(--lemon);color:black}
 @media(max-width:640px){
   .guide-art .cheer {right:-7%;bottom:64%;font-size:clamp(13px,4vw,15px)}
 }
+
+/* Mobile brief, checklist and guide */
+@media(max-width:740px){
+  :root{--section-type:clamp(54px,17vw,92px);--space:clamp(70px,18vw,100px)}
+  .chapter-title .heading-mark{width:.56em;right:.22em;top:-.26em}
+  .story-grid .story{margin-top:28px;font-size:clamp(23px,6.45vw,32px);line-height:1.16;letter-spacing:-.025em}
+  .story-grid .idea{margin-top:24px;font-size:clamp(16px,4.25vw,19px);line-height:1.38}
+  .rules-grid{margin:clamp(74px,20vw,110px) -2.5vw 0;padding:30px 5vw 32px;border-radius:32px}
+  .aside h3{font-size:clamp(42px,12vw,72px)}
+  .aside .horn{width:min(60%,265px);top:-60px;right:-6vw}
+  .aside .limit{font-size:clamp(14px,4vw,18px);margin-top:24px;rotate:-4deg}
+  .aside{margin-bottom:32px}
+  .rules-grid .rules{font-size:clamp(16px,4.25vw,19px);line-height:1.36}
+  .rules-grid .rules li+li{margin-top:1.14em}
+  .format .format-layout{padding-block:52px 60px}
+  .format h2{line-height:.88}
+  .format .format-layout figure{width:min(60%,270px);right:-13vw}
+  .spec{margin-top:clamp(44px,12vw,72px);row-gap:30px}
+  .spec dd{font-size:clamp(22px,6.45vw,38px)}
+  .handoff{--side:24px;--row-pad:.62em;font-size:clamp(16px,4.25vw,19px);line-height:1.36;gap:72px}
+  .handoff h2,.handoff .review h3{font-size:clamp(43px,14.7vw,85px)}
+  .handoff .review .heading-mark{left:min(43vw,245px);top:-.35em}
+  .handoff .review ul,.checks{margin-top:22px}
+  .handoff .note{margin-top:20px;max-width:23em;line-height:1.35}
+  .handoff .checks label,.handoff .review li{gap:.8em}
+}
+@media(max-width:840px){
+  .check-title{flex-wrap:nowrap;--counter-lift:clamp(2.7px,.91vw,5.3px)}
+  .check-title output{
+    display:grid;place-items:center;flex:none;
+    font-size:clamp(13px,3.4vw,16px);line-height:1;
+    width:5em;height:2.55em;padding:.11em 0 0;
+    translate:0 calc(-1 * var(--counter-lift));
+    font-variant-numeric:normal;
+  }
+}
+@media(max-width:640px){
+  .guide-cover h2{font-size:23cqw;line-height:.85}
+  .guide-art{width:min(88cqw,360px);margin-top:max(-24cqw,-87px)}
+  .guide-art .cheer{right:-4%;bottom:49%}
+  .guide-cursor{right:-7%;top:53%}
+}
