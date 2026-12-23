@@ -283,3 +283,22 @@ new IntersectionObserver(([entry])=>{
 },{threshold:.55}).observe(guideArt);
 document.addEventListener('visibilitychange',()=>scheduleGuideCheer());
 reducedMotion.addEventListener('change',()=>scheduleGuideCheer());
+
+// Wait until the reminder itself is on screen, even on short landscape displays.
+const creditAnchor=document.querySelector('.credit-anchor');
+let creditTimer;
+function scheduleCredit(){
+  clearTimeout(creditTimer);
+  if(!creditVisible || document.hidden || reducedMotion.matches){
+    creditAnchor.querySelector('.cheer')?.remove();
+    return;
+  }
+  creditTimer=setTimeout(()=>cheer(creditAnchor,'Береги кредиты 💛',false,3400),650);
+}
+let creditVisible=false;
+new IntersectionObserver(([entry])=>{
+  creditVisible=entry.isIntersecting;
+  scheduleCredit();
+},{rootMargin:'-48px 0px'}).observe(creditAnchor);
+document.addEventListener('visibilitychange',scheduleCredit);
+reducedMotion.addEventListener('change',scheduleCredit);
