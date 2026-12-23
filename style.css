@@ -750,16 +750,48 @@ output.complete {background:var(--lemon);color:black}
 .spec dd small {
   display:block;margin-top:.4em;font-size:var(--ui);line-height:1.25;letter-spacing:normal;
 }
-.credit-anchor {position:absolute;left:61%;top:65%;width:1px;height:1px;pointer-events:none}
-.credit-anchor .cheer {left:0;top:0;transform-origin:bottom left}
+.credit-anchor {display:inline-block;position:relative;z-index:2}
+.credit-anchor button {
+  display:inline;min-height:0;position:relative;border-radius:3px;
+  text-decoration:underline dashed;text-decoration-thickness:1px;
+  text-underline-offset:.24em;text-decoration-skip-ink:none;
+}
+.credit-anchor button::after {
+  content:"";position:absolute;inset:calc(50% - 22px) -6px;
+}
+.credit-anchor .cheer {
+  left:calc(100% + .85em);top:50%;translate:0 -50%;
+  font-size:clamp(14px,1.25vw,22px);transform-origin:left center;
+  --from-x:-5px;--from-y:0px;
+  opacity:0;visibility:hidden;
+  transform:translate(var(--from-x),var(--from-y)) scale(.97);
+  transition:opacity .15s,transform .2s var(--out),visibility 0s .16s;
+}
+.credit-anchor .cheer::before {
+  content:"";position:absolute;top:50%;right:100%;translate:1px -50%;
+  border:6px solid transparent;border-right-color:rgb(24 26 25 / .86);
+}
+.credit-anchor .cheer::after {content:"";position:absolute;inset:0 100% 0 -1em}
+.credit-anchor button[aria-expanded=true] + .cheer {
+  opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s;
+}
 @media(min-width:741px){
   .spec {row-gap:clamp(20px,calc(4.6vw - var(--ui) * 1.65),60px)}
 }
 @media(max-width:740px){
   .spec dd small {font-size:clamp(13px,3.55vw,18px)}
-  .credit-anchor {left:auto;right:0;top:min(32vw,164px)}
   .credit-anchor .cheer {
-    left:auto;right:0;font-size:clamp(12px,3.45vw,16px);
-    transform-origin:bottom right;
+    left:auto;right:-.65em;top:calc(100% + 1.15em);translate:none;
+    font-size:clamp(12px,3.45vw,16px);transform-origin:72% top;
+    --from-x:0px;--from-y:-5px;
   }
+  .credit-anchor .cheer::before {
+    top:auto;bottom:100%;right:24%;translate:0 1px;
+    border-color:transparent transparent rgb(24 26 25 / .86);
+  }
+  .credit-anchor .cheer::after {inset:-1.2em 0 100%}
+  .format .spec {row-gap:clamp(58px,15.5vw,70px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .credit-anchor .cheer {transition:none}
 }

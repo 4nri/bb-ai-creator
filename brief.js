@@ -284,21 +284,29 @@ new IntersectionObserver(([entry])=>{
 document.addEventListener('visibilitychange',()=>scheduleGuideCheer());
 reducedMotion.addEventListener('change',()=>scheduleGuideCheer());
 
-// Wait until the reminder itself is on screen, even on short landscape displays.
+// A mouse previews the tip. Touch and keyboard users can toggle it.
 const creditAnchor=document.querySelector('.credit-anchor');
-let creditTimer;
-function scheduleCredit(){
-  clearTimeout(creditTimer);
-  if(!creditVisible || document.hidden || reducedMotion.matches){
-    creditAnchor.querySelector('.cheer')?.remove();
-    return;
-  }
-  creditTimer=setTimeout(()=>cheer(creditAnchor,'Береги кредиты 💛',false,3400),650);
-}
-let creditVisible=false;
+const creditButton=creditAnchor.querySelector('button');
+const setCreditOpen=open=>creditButton.setAttribute('aria-expanded',String(open));
+creditAnchor.addEventListener('pointerenter',event=>{
+  if(event.pointerType==='mouse')setCreditOpen(true);
+});
+creditAnchor.addEventListener('pointerleave',event=>{
+  if(event.pointerType==='mouse')setCreditOpen(false);
+});
+creditButton.addEventListener('focus',()=>{
+  if(creditButton.matches(':focus-visible'))setCreditOpen(true);
+});
+creditButton.addEventListener('blur',()=>setCreditOpen(false));
+creditButton.addEventListener('click',()=>{
+  setCreditOpen(creditButton.getAttribute('aria-expanded')!=='true');
+});
+document.addEventListener('pointerdown',event=>{
+  if(!creditAnchor.contains(event.target))setCreditOpen(false);
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape')setCreditOpen(false);
+});
 new IntersectionObserver(([entry])=>{
-  creditVisible=entry.isIntersecting;
-  scheduleCredit();
-},{rootMargin:'-48px 0px'}).observe(creditAnchor);
-document.addEventListener('visibilitychange',scheduleCredit);
-reducedMotion.addEventListener('change',scheduleCredit);
+  if(!entry.isIntersecting)setCreditOpen(false);
+}).observe(creditAnchor);
